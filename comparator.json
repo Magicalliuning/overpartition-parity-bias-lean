@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OverpartitionParityBias.thm_main1",
+    "OverpartitionParityBias.thm_main2",
+    "OverpartitionParityBias.thm_main3",
+    "OverpartitionParityBias.thm_c1",
+    "OverpartitionParityBias.thm_c2",
+    "OverpartitionParityBias.thm_c3",
+    "OverpartitionParityBias.thm_square",
+    "OverpartitionParityBias.thm_orbits"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

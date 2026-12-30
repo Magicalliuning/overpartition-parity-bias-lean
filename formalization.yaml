@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Parity Bias of Missing Integers in Overpartition k-Tuples (arXiv:2612.30858)"
+  description: >-
+    Self-contained Lean 4 (v4.35.0, pure Mathlib) formalization of Gitartha Kalita and
+    Manjil P. Saikia (arXiv:2612.30858), proving all eight main theorems on 2-adic congruences,
+    exact 2-adic valuation characterization, 4^j-scaled infinite families, and orbit/sum-of-squares
+    congruences for the signed missing-integer parity bias M_k(N) of overpartition k-tuples,
+    including first-principles proofs of the combinatorial q-series generating function,
+    Gauss's theta identity, and Dirichlet's representation formula for x^2 + 2 y^2 = N via Z[√-2].
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11P83", "11P81", "05A17"]
+
+sources:
+  - title: "On the Parity Bias of Missing Integers in Overpartition k-Tuples"
+    authors:
+      - "Gitartha Kalita"
+      - "Manjil P. Saikia"
+    id: "arXiv:2612.30858"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.30858"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes all eight main theorems (Theorems 1.1 through 1.8) of arXiv:2612.30858 verbatim
+    from the combinatorial definition of M_k(N) over pure Mathlib (Nat.Partition, Finset,
+    padicValNat, Int.ModEq), including first-principles proofs of the Bhoria-Eyyunni-Santra
+    generating function at w = -1, Gauss's identity φ(-q) = f_1^2/f_2, Sarmah-Kalita's single-colour
+    lemma, and Dirichlet's formula for x^2 + 2y^2 = N via unique factorization in Z[√-2].
+    No hypotheses are weakened and no external axioms are introduced.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization compiled and audited on Linux with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679"
+      cost:
+        wall_time: "~60 minutes"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Formalized directly from arXiv:2612.30858 TeX source using finite-truncation polynomial/power-series proofs of the Cauchy q-binomial and Jacobi triple product identities plus Euclidean-domain factorization in Z[√-2]."
+  spend_usd: "subscription-based"
+  notes: "End-to-end formalization with strict -DwarningAsError=true and axiom audit."
+
+fidelity:
+  divergences: >-
+    None known. M_k(N) is stated directly via its combinatorial definition on ordered k-tuples of
+    overpartitions (Nat.Partition pairs with subsets of distinct parts overlined) and linked to
+    the q-series ((−3q;q)_∞ / (−q;q)_∞)^k by a formal proof of the finite Cauchy q-binomial
+    identity. Theorem 1.8 is proved via the master q-series expansion and single-colour reduction
+    noted in Remark 2 of Section 2.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: >-
+    Verified that Challenge.lean and Solution.lean match statement-for-statement using pure
+    Mathlib definitions with zero custom definition holes, zero sorry/admit/native_decide
+    outside Challenge.lean, and strictly standard axioms [propext, Classical.choice, Quot.sound].
+
+alignment:
+  namespace: "OverpartitionParityBias"
+  statements:
+    - source: "Theorem 1.1 (infinite families mod 2^(α+1), 2^(α+2), 2^(α+3))"
+      lean: "OverpartitionParityBias.thm_main1"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match for equations (2)-(5): M_k(N) ≡ 0 (mod 2^(α+1)), M_k(8n+5) ≡ 0 (mod 2^(α+2)), M_k(4n+3) ≡ 0 (mod 2^(α+3)), M_k(8n+6) ≡ 0 (mod 2^(α+3))."
+    - source: "Theorem 1.2 (N ≡ 2 mod 4 congruence, δ(N) residue, and 16n+10)"
+      lean: "OverpartitionParityBias.thm_main2"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match for equations (6)-(7) and the α ≥ 1 consequence."
+    - source: "Theorem 1.3 (congruences mod 2^(α+4) for 16n+14 and 8n+3)"
+      lean: "OverpartitionParityBias.thm_main3"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match for equations (8)-(9)."
+    - source: "Theorem 1.4 (4^j(4n+3) mod 2^(α+3))"
+      lean: "OverpartitionParityBias.thm_c1"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match."
+    - source: "Theorem 1.5 (4^j(8n+3) mod 2^(α+4) for α ≥ 2)"
+      lean: "OverpartitionParityBias.thm_c2"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match."
+    - source: "Theorem 1.6 (4^j(8n+6) mod 2^(α+3) and 4^j(16n+14) mod 2^(α+4))"
+      lean: "OverpartitionParityBias.thm_c3"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match for equations (10)-(11)."
+    - source: "Theorem 1.7 (exact characterization of M_k(N) ≡ 2^(α+1) mod 2^(α+2))"
+      lean: "OverpartitionParityBias.thm_square"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: iff N is a square, or k is even and N is twice a square."
+    - source: "Theorem 1.8 (orbit congruences mod 2^(α+3) and 2^(α+4))"
+      lean: "OverpartitionParityBias.thm_orbits"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match for equations (12)-(13)."
+
+acknowledgements: "Built with Lean 4 (v4.35.0) and Mathlib."
